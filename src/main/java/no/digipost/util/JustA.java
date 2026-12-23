@@ -17,6 +17,7 @@ package no.digipost.util;
 
 import no.digipost.function.SerializableFunction;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -66,6 +67,7 @@ import java.util.Objects;
  */
 public abstract class JustA<T> implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     protected final T theValue;
@@ -97,8 +99,7 @@ public abstract class JustA<T> implements Serializable {
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
-        } else if (obj instanceof JustA && getClass().isInstance(obj)) {
-            JustA<?> that = (JustA<?>) obj;
+        } else if (obj instanceof JustA<?> that && getClass().isInstance(obj)) {
             return Objects.equals(this.theValue, that.theValue);
         }
         return false;

@@ -24,6 +24,7 @@ import no.digipost.function.QuadFunction;
 import no.digipost.function.SeptiFunction;
 import no.digipost.function.TriFunction;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -43,10 +44,11 @@ final class XTuple<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> implements Tuple<T1,
                                                                        Decuple<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>,
                                                                        Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     static final Serializable TERMINATOR = new Serializable() {
-        private static final long serialVersionUID = 1L;
+        @Serial private static final long serialVersionUID = 1L;
 
         private Object readResolve() {
             return TERMINATOR;
@@ -380,8 +382,7 @@ final class XTuple<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> implements Tuple<T1,
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof XTuple) {
-            XTuple<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> that = (XTuple<?, ?, ?, ?, ?, ?, ?, ?, ?, ?>) obj;
+        if (obj instanceof XTuple<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> that) {
             return Objects.equals(this._1, that._1) &&
                    Objects.equals(this._2, that._2) &&
                    Objects.equals(this._3, that._3) &&

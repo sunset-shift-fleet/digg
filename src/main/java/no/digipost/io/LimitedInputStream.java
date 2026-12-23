@@ -139,8 +139,8 @@ public final class LimitedInputStream extends FilterInputStream implements Close
                 return true;
             }
             Exception tooManyBytes = throwIfTooManyBytes.get();
-            if (tooManyBytes instanceof IOException) {
-                throw (IOException) tooManyBytes;
+            if (tooManyBytes instanceof IOException exception) {
+                throw exception;
             } else {
                 throw asUnchecked(tooManyBytes);
             }

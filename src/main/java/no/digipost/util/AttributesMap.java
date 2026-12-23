@@ -17,6 +17,7 @@ package no.digipost.util;
 
 import no.digipost.tuple.ViewableAsTuple;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.Objects;
@@ -73,7 +74,7 @@ public final class AttributesMap implements Serializable {
     }
 
     private static final Serializable NON_EXISTING_VALUE = new Serializable() {
-        private static final long serialVersionUID = 1L;
+        @Serial private static final long serialVersionUID = 1L;
 
         private Object readResolve() {
             return NON_EXISTING_VALUE;
@@ -156,7 +157,7 @@ public final class AttributesMap implements Serializable {
     }
 
 
-
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final Map<String, Object> untypedMap;
@@ -200,8 +201,7 @@ public final class AttributesMap implements Serializable {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof AttributesMap) {
-            AttributesMap that = (AttributesMap) obj;
+        if (obj instanceof AttributesMap that) {
             return Objects.equals(this.untypedMap, that.untypedMap);
         }
         return false;

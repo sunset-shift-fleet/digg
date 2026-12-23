@@ -17,6 +17,7 @@ package no.digipost.util;
 
 import no.digipost.tuple.Tuple;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
@@ -35,6 +36,7 @@ import static java.util.Optional.ofNullable;
  */
 public final class Attribute<V> implements GetsNamedValue<V>, SetsNamedValue<V>, Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -87,8 +89,7 @@ public final class Attribute<V> implements GetsNamedValue<V>, SetsNamedValue<V>,
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof Attribute) {
-            Attribute<?> that = (Attribute<?>) obj;
+        if (obj instanceof Attribute<?> that) {
             return Objects.equals(this.name, that.name);
         }
         return false;

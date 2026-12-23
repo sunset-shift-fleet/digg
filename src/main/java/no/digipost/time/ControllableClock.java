@@ -18,6 +18,7 @@ package no.digipost.time;
 import no.digipost.function.ThrowingConsumer;
 import no.digipost.function.ThrowingFunction;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.Clock;
 import java.time.Instant;
@@ -113,7 +114,7 @@ public final class ControllableClock extends Clock implements JavaClockAdjuster,
     }
 
 
-
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final AtomicReference<Clock> delegate;
@@ -199,8 +200,7 @@ public final class ControllableClock extends Clock implements JavaClockAdjuster,
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof ControllableClock) {
-            ControllableClock that = (ControllableClock) obj;
+        if (obj instanceof ControllableClock that) {
             return Objects.equals(this.delegate.get(), that.delegate.get());
         }
         return false;

@@ -15,6 +15,8 @@
  */
 package no.digipost.collection;
 
+import java.io.Serial;
+
 import static no.digipost.DiggExceptions.exceptionNameAndMessage;
 
 /**
@@ -23,6 +25,7 @@ import static no.digipost.DiggExceptions.exceptionNameAndMessage;
  */
 public class ConflictingElementEncountered extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public ConflictingElementEncountered(Object allowed, Object conflicting) {

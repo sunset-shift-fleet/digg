@@ -31,9 +31,9 @@ public final class Suggestion<T> implements AutoCloseable {
      * @return a new suggestion containing the given value
      */
     public static <T> Suggestion<T> of(T value) {
-        if (value instanceof AutoCloseable) {
+        if (value instanceof AutoCloseable closeable) {
             @SuppressWarnings("unchecked")
-            Suggestion<T> suggestionDisposedByClosing = (Suggestion<T>) of((AutoCloseable) value);
+            Suggestion<T> suggestionDisposedByClosing = (Suggestion<T>) of(closeable);
             return suggestionDisposedByClosing;
         } else {
             return of(value, Disposer.NO_DISPOSING);

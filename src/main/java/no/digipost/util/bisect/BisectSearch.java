@@ -141,7 +141,7 @@ public final class BisectSearch<T> {
                 return suggestion.accepted();
             }
         } catch (Exception e) {
-            throw e instanceof RuntimeException ? (RuntimeException) e : new RuntimeException(
+            throw e instanceof RuntimeException re ? re : new RuntimeException(
                     "Unable to process suggestion from bisection midpoint value " + mid +
                     ", because " + e.getClass().getSimpleName() + ": '" + e.getMessage() + "'", e);
         }

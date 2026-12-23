@@ -73,7 +73,7 @@ public final class DiggExceptions {
      *         or {@code t} itself casted to {@code RuntimeException} if possible
      */
     public static RuntimeException asUnchecked(Throwable t) {
-        return t instanceof RuntimeException ? (RuntimeException) t : asUnchecked(t, DiggExceptions::exceptionNameAndMessage);
+        return t instanceof RuntimeException re ? re : asUnchecked(t, DiggExceptions::exceptionNameAndMessage);
     }
 
 
@@ -104,8 +104,8 @@ public final class DiggExceptions {
      *         and the given exception as its {@link Throwable#getCause() cause}
      */
     public static RuntimeException asUnchecked(Throwable t, String message) {
-        if (t instanceof IOException) {
-            return new UncheckedIOException(message, (IOException) t);
+        if (t instanceof IOException exception) {
+            return new UncheckedIOException(message, exception);
         } else {
             return new RuntimeException(message, t);
         }

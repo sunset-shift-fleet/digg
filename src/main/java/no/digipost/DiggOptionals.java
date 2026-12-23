@@ -61,7 +61,7 @@ public final class DiggOptionals {
     public static <T> Stream<T> toStream(Supplier<Optional<T>> ... optionalResolvers) {
         Supplier<Optional<T>>[] copiedResolvers = Arrays.copyOf(optionalResolvers, optionalResolvers.length);
         Spliterator<Supplier<Optional<T>>> spliterator = spliterator(copiedResolvers, IMMUTABLE | ORDERED);
-        return stream(spliterator, false).map(Supplier::get).filter(Optional::isPresent).map(Optional::get);
+        return stream(spliterator, false).map(Supplier::get).flatMap(Optional::stream);
     }
 
 
@@ -77,7 +77,7 @@ public final class DiggOptionals {
     @SafeVarargs
     @SuppressWarnings("varargs")
     public static <T> Stream<T> toStream(Optional<? extends T> ... optionals) {
-        return Stream.of(optionals).filter(Optional::isPresent).map(Optional::get);
+        return Stream.of(optionals).flatMap(Optional::stream);
     }
 
     /**

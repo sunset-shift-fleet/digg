@@ -15,6 +15,7 @@
  */
 package no.digipost.time;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.Duration;
 import java.time.Instant;
@@ -88,6 +89,7 @@ public final class TimeSpan implements Comparable<TimeSpan>, Serializable {
     public static final TimeSpan EMPTY_FAR_PAST = TimeSpan.from(MIN).lasting(ZERO);
 
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public final Instant start;
@@ -169,8 +171,7 @@ public final class TimeSpan implements Comparable<TimeSpan>, Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof TimeSpan) {
-            TimeSpan other = (TimeSpan) o;
+        if (o instanceof TimeSpan other) {
             return Objects.equals(this.start, other.start) &&
                    Objects.equals(this.end, other.end) &&
                    Objects.equals(this.duration, other.duration);

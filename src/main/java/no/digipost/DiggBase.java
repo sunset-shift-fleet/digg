@@ -185,7 +185,7 @@ public final class DiggBase {
     @SafeVarargs
     @SuppressWarnings({"varargs"})
     public static final <T, R> Stream<R> extractIfPresent(T object, Function<? super T, ? extends Optional<R>> ... extractors) {
-        return extract(object, extractors).filter(Optional::isPresent).map(Optional::get);
+        return extract(object, extractors).flatMap(Optional::stream);
     }
 
 
