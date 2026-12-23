@@ -54,7 +54,7 @@ public abstract class SimpleIterator<T> implements Iterator<T> {
 
     @Override
     public final T next() {
-        if (!next.isPresent() && !hasNext()) throw new NoSuchElementException();
+        if (next.isEmpty() && !hasNext()) throw new NoSuchElementException();
         T toReturn = next.get();
         next = Optional.empty();
         return toReturn;

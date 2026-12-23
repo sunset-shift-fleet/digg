@@ -15,6 +15,7 @@
  */
 package no.digipost.io;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -25,6 +26,7 @@ import static no.digipost.io.DataSizeUnit.MEGABYTES;
 
 public final class DataSize implements Serializable, Comparable<DataSize> {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public static final DataSize ZERO = new DataSize(0);
@@ -109,8 +111,7 @@ public final class DataSize implements Serializable, Comparable<DataSize> {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof DataSize) {
-            DataSize that = (DataSize) obj;
+        if (obj instanceof DataSize that) {
             return Objects.equals(this.bytes, that.bytes);
         }
         return false;

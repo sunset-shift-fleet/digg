@@ -41,8 +41,8 @@ interface JavaClockAdjuster extends JavaClockAccessors, ClockAdjuster {
     @Override
     default void timePasses(TemporalAmount amountOfTime) {
         Duration duration;
-        if (amountOfTime instanceof Duration) {
-            duration = (Duration) amountOfTime;
+        if (amountOfTime instanceof Duration duration1) {
+            duration = duration1;
         } else {
             Instant now = instant();
             duration = Duration.between(now, now.atZone(getZone()).plus(amountOfTime));

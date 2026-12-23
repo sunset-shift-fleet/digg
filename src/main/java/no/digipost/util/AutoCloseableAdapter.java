@@ -40,8 +40,8 @@ abstract class AutoCloseableAdapter<T, X extends Exception> {
      */
     public void close() throws X {
         closeOperation.accept(managedObject);
-        if (managedObject instanceof AutoCloseable) {
-            runUnchecked(() -> ((AutoCloseable) managedObject).close());
+        if (managedObject instanceof AutoCloseable closeable) {
+            runUnchecked(() -> closeable.close());
         }
     }
 
